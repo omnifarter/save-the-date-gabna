@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gabriel &amp; Edna — Save the Date</title>
+  <meta name="description" content="Celebrate the wedding of Gabriel &amp; Edna, 23 October 2027, Red House Seafood Grand Copthorne Waterfront, Singapore." />
+  <meta name="theme-color" content="#f1bdc2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/sample-3/toast-dance-0.webp" />
+  <link rel="stylesheet" href="assets/sample-3.css" />
+  <script src="assets/sample-3.js" defer></script>
+</head>
+<body>
+  <main class="invitation">
+    <section class="hero" aria-label="Gabriel and Edna — Save the date">
+      <svg class="arched-title" viewBox="0 0 500 160" role="img" aria-label="Save the date">
+        <defs><path id="title-arc" d="M58 145 C95 -14 405 -14 442 145" /></defs>
+        <text><textPath href="#title-arc" startOffset="50%" text-anchor="middle">SAVE THE DATE</textPath></text>
+      </svg>
+      <div class="hero-scene">
+        <h1 class="couple-names"><span>Gabriel</span><span class="amp">&amp;</span><span>Edna</span></h1>
+        <div class="toast-animation" id="toast-animation" data-frame="1" role="img" aria-label="A hand-drawn Gabriel and Edna dancing on a coupe glass, raising a toast">
+          <img src="assets/sample-3/toast-dance-0.webp" width="627" height="836" alt="" fetchpriority="high" />
+          <img src="assets/sample-3/toast-dance-1.webp" width="627" height="836" alt="" hidden />
+          <img src="assets/sample-3/toast-dance-2.webp" width="627" height="836" alt="" hidden />
+        </div>
+      </div>
+      <p class="wedding-date"><time datetime="2027-10-23">23 OCTOBER 2027</time></p>
+      <p class="hero-venue">Red House Seafood<br /><span>Grand Copthorne Waterfront</span></p>
+      <div class="hero-controls">
+        <button class="animation-toggle" id="animation-toggle" type="button" hidden>Pause animation</button>
+        <a class="scroll-link" href="#details" aria-label="View wedding details">↓</a>
+      </div>
+    </section>
+
+    <section class="details section" id="details" aria-label="Wedding details">
+      <div class="instant-photo">
+        <div class="camera-sequence" id="camera-sequence" data-state="printed">
+          <img class="instant-camera" src="assets/sample-3/vintage-camera-sketch.webp" width="720" height="540" alt="Loose burgundy pen sketch of a vintage large-format bellows camera" />
+          <span class="camera-flash" aria-hidden="true"></span>
+          <div class="print-window">
+            <figure class="printed-polaroid">
+              <img class="photo-image" src="assets/hero-mobile.jpg" width="1200" height="1800" alt="Gabriel and Edna smiling cheek to cheek in front of a red heart of light" />
+              <svg class="photo-heart left" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 2 18 4 10C6 3 15 2 20 10C24 2 34 2 36 9C38 17 31 24 20 33Z" /></svg>
+              <svg class="photo-heart right" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 2 18 4 10C6 3 15 2 20 10C24 2 34 2 36 9C38 17 31 24 20 33Z" /></svg>
+            </figure>
+          </div>
+          <span class="camera-slot" aria-hidden="true"></span>
+        </div>
+        <button class="photo-replay" id="photo-replay" type="button" hidden>Take another photo</button>
+      </div>
+      <div class="venue-details">
+        <p class="venue-date"><time datetime="2027-10-23">Saturday, 23 October 2027</time></p>
+        <p class="arrival">6:30 PM</p>
+        <h2>Red House Seafood</h2>
+        <p>Grand Copthorne Waterfront</p>
+        <address>392 Havelock Road<br />Singapore 169663</address>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Red+House+Seafood+Grand+Copthorne+Waterfront+Singapore" target="_blank" rel="noopener">Open map <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true">~ ♥ ~</div>
+
+    <section class="section schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Schedule</h2>
+      <ol>
+        <li><time>6:30 PM</time><span>Guest arrival</span></li>
+        <li><time>7:30 PM</time><span>March-in</span></li>
+        <li><time>8:00 PM</time><span>Dinner</span></li>
+        <li><time>9:00 PM</time><span>Yam seng!</span></li>
+        <li><time>10:30 PM</time><span>Farewell</span></li>
+      </ol>
+    </section>
+
+    <div class="divider" aria-hidden="true">~ ♥ ~</div>
+
+    <section class="section dress-code" aria-labelledby="dress-title">
+      <h2 id="dress-title">Dress Code</h2>
+      <p class="formal">Smart Formal</p>
+      <ul class="swatches" aria-label="Suggested colours: blush, dusty rose, burgundy, champagne and sage">
+        <li style="--swatch:#e9c9c4" title="Blush"></li>
+        <li style="--swatch:#c98b86" title="Dusty rose"></li>
+        <li style="--swatch:#9d2f2c" title="Burgundy"></li>
+        <li style="--swatch:#d8c6a8" title="Champagne"></li>
+        <li style="--swatch:#6f7a63" title="Sage"></li>
+      </ul>
+      <button class="lookbook" id="lookbook" type="button" aria-label="Show another outfit idea">
+        <img src="assets/caricatures/guests-04.webp" width="1448" height="1086" loading="lazy" alt="Four wedding guests wearing long-sleeved shirts, dress pants and dresses" />
+        <span id="look-count" role="status" aria-live="polite">1 of 7 · tap for another look</span>
+      </button>
+      <p class="dress-note">Please avoid all-white or all-black outfits.</p>
+    </section>
+
+    <div class="divider" aria-hidden="true">~ ♥ ~</div>
+
+    <section class="section rsvp" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">RSVP</h2>
+      <p>Please reply by 31 July 2027</p>
+      <p class="rsvp-note">RSVP details will follow with your formal invitation.</p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <details><summary>How do I get there?</summary><p>Havelock MRT (Thomson–East Coast Line) is a short walk from the hotel. Taxis and ride-hailing can drop you at the hotel lobby.</p></details>
+      <details><summary>Is there parking?</summary><p>Parking is available at Grand Copthorne Waterfront Hotel.</p></details>
+      <details><summary>Can I bring a plus-one?</summary><p>We can only accommodate guests named on your invitation.</p></details>
+      <details><summary>Are children welcome?</summary><p>We'll share more details with your formal invitation.</p></details>
+    </section>
+
+    <footer><p>Gabriel <span>&amp;</span> Edna</p><time datetime="2027-10-23">23 · 10 · 2027</time><span class="footer-heart" aria-hidden="true">♥</span></footer>
+  </main>
+</body>
+</html>

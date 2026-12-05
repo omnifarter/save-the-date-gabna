@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gabriel &amp; Edna — Save the Date</title>
+  <meta name="description" content="Save the date — the wedding of Gabriel &amp; Edna, 23rd October 2027, Red House Seafood Grand Copthorne, Singapore." />
+  <meta name="theme-color" content="#0b0507" />
+  <meta property="og:title" content="Save the Date — Gabriel &amp; Edna" />
+  <meta property="og:image" content="assets/hero.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=%E5%9B%8D&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/hero-mobile.jpg" media="(max-width: 767px)" />
+  <link rel="preload" as="image" href="assets/hero.jpg" media="(min-width: 768px)" />
+
+  <style>
+    :root {
+      --ink: #0b0507;          /* matches the photo's near-black backdrop */
+      --cream: #f6e9df;
+      --cream-dim: rgba(246, 233, 223, 0.72);
+      --coral: #ec6a57;        /* sampled from the heart spotlight */
+      --lacquer: #6e1216;      /* Chinese red, deepened to sit next to the photo */
+      --lacquer-deep: #3a0c10;
+      --gold: #d6b26b;
+      --gold-dim: rgba(214, 178, 107, 0.7);
+      --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--ink); color: var(--cream); }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero__photo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      z-index: -1;
+    }
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      animation: photo-in 2.4s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    /* ---------- Larger screens (mobile styles above are the default) ---------- */
+    @media (min-width: 768px) {
+      .names { font-size: clamp(64px, 7.4vh + 1vw, 104px); }
+      .countdown span { font-size: 10.5px; }
+    }
+
+    /* Wide screens: show the whole portrait and melt its edges into the page */
+    @media (min-width: 768px) and (min-aspect-ratio: 3/4) {
+      .hero__photo img {
+        width: auto;
+        max-width: none;
+        height: 100%;
+        aspect-ratio: 2 / 3;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+      }
+    }
+
+    /* Darken top and bottom so text always reads cleanly */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(11,5,7,.75) 0%, rgba(11,5,7,0) 26%),
+        linear-gradient(to top,    #0b0507 0%, rgba(11,5,7,.88) 22%, rgba(11,5,7,.4) 36%, rgba(11,5,7,0) 46%);
+    }
+
+    .hero__top,
+    .hero__bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      padding-inline: max(20px, env(safe-area-inset-left));
+      text-align: center;
+    }
+    .hero__top {
+      top: 0;
+      padding-top: calc(clamp(28px, 5.5vh, 64px) + env(safe-area-inset-top));
+    }
+    .hero__bottom {
+      bottom: 0;
+      padding-bottom: calc(clamp(24px, 4.5vh, 52px) + env(safe-area-inset-bottom));
+    }
+
+    .kicker {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: clamp(11px, 1.3vh + 0.2vw, 14px);
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      padding-left: 0.42em; /* optically recentre letter-spaced text */
+    }
+
+    .names {
+      margin: clamp(6px, 1.2vh, 14px) 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(44px, 13.5vw, 64px);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      text-shadow: 0 2px 30px rgba(0,0,0,.45);
+    }
+    .names .amp {
+      font-style: normal;
+      font-weight: 400;
+      color: var(--coral);
+      padding: 0 0.08em;
+    }
+
+    .date {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(22px, 2.8vh + 0.6vw, 38px);
+      letter-spacing: 0.06em;
+      color: var(--cream);
+    }
+    .date sup { font-size: 0.5em; letter-spacing: 0.05em; vertical-align: 0.8em; line-height: 0; }
+
+    .rule {
+      width: 44px;
+      height: 1px;
+      margin: clamp(10px, 1.6vh, 16px) auto;
+      background: var(--coral);
+      opacity: .85;
+    }
+
+    .place {
+      margin: 0;
+      font-size: clamp(11px, 1.2vh + 0.2vw, 13px);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      padding-left: 0.32em;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(18px, 4vw, 36px);
+      margin: clamp(14px, 2.4vh, 26px) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .countdown li { min-width: 3ch; }
+    .countdown b {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(20px, 2.4vh + 0.4vw, 30px);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+    .countdown span {
+      display: block;
+      margin-top: 6px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      padding-left: 0.3em;
+    }
+
+    .scroll-cue {
+      display: inline-block;
+      margin-top: clamp(14px, 2.6vh, 28px);
+      color: var(--cream-dim);
+      text-decoration: none;
+    }
+    .scroll-cue svg { display: block; animation: nudge 2.2s ease-in-out infinite; }
+
+    /* ---------- Entrance animation ---------- */
+    .reveal { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
+    .d1 { animation-delay: .5s; }
+    .d2 { animation-delay: .75s; }
+    .d3 { animation-delay: 1.1s; }
+    .d4 { animation-delay: 1.3s; }
+    .d5 { animation-delay: 1.5s; }
+    .d6 { animation-delay: 1.9s; }
+
+    @keyframes photo-in {
+      from { opacity: 0; transform: scale(1.06); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translateY(0); opacity: .6; }
+      50%      { transform: translateY(6px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+
+    /* Short landscape phones: tighten up */
+    @media (max-height: 600px) {
+      .countdown { display: none; }
+    }
+
+    /* ---------- Venue: quiet shift from the photo's black into deep red ---------- */
+    .venue-section {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 24px calc(72px + env(safe-area-inset-bottom));
+      text-align: center;
+      background: linear-gradient(to bottom, var(--ink) 0%, #1e0709 35%, var(--lacquer-deep) 100%);
+    }
+    .xi {
+      display: block;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--gold);
+      opacity: .85;
+      margin-bottom: 28px;
+    }
+    .venue-name {
+      margin: 14px 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 9vw, 48px);
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .venue-sub {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(17px, 4.6vw, 20px);
+      color: var(--cream-dim);
+    }
+    .venue-address {
+      margin: 24px 0 0;
+      font-size: 13px;
+      line-height: 1.75;
+      letter-spacing: 0.06em;
+      color: var(--cream-dim);
+      font-style: normal;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      min-height: 44px;
+      padding: 0 4px;
+      border-bottom: 1px solid var(--gold-dim);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      transition: color .25s, border-color .25s;
+    }
+    .btn:hover, .btn:focus-visible { color: var(--gold); border-color: var(--gold); }
+    .follow {
+      margin: 64px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(246,233,223,.5);
+    }
+
+    /* ---------- Shared content sections ---------- */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 88px 24px;
+      text-align: center;
+    }
+    .section-inner { max-width: 520px; margin: 0 auto; }
+    .section-title {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 9vw, 44px);
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .section-lede {
+      margin: 12px auto 0;
+      max-width: 34ch;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--cream-dim);
+    }
+    .hairline {
+      position: relative;
+      z-index: 2;
+      width: 1px;
+      height: 56px;
+      margin: 0 auto;
+      background: linear-gradient(transparent, var(--gold-dim), transparent);
+      opacity: .6;
+    }
+
+    /* Schedule */
+    .timeline {
+      list-style: none;
+      margin: 44px auto 0;
+      padding: 0;
+      text-align: left;
+      max-width: 340px;
+    }
+    .timeline li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 20px;
+      padding-bottom: 30px;
+    }
+    .timeline li::before {           /* the line */
+      content: "";
+      position: absolute;
+      left: 86px;
+      top: 14px;
+      bottom: -4px;
+      width: 1px;
+      background: rgba(214,178,107,.3);
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li:last-child::before { display: none; }
+    .timeline li::after {            /* the dot */
+      content: "";
+      position: absolute;
+      left: 83px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .timeline time {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.2;
+      text-align: right;
+      color: var(--gold);
+      font-variant-numeric: lining-nums;
+    }
+    .timeline h3 {
+      margin: 0 0 0 12px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+    .timeline p {
+      margin: 4px 0 0 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--cream-dim);
+    }
+
+    /* Dress code */
+    .dress-name {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(26px, 7vw, 32px);
+      color: var(--gold);
+    }
+    .dress-notes {
+      margin: 18px auto 0;
+      max-width: 36ch;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--cream-dim);
+    }
+
+    /* RSVP */
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      min-width: 200px;
+      margin-top: 32px;
+      padding: 0 36px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--lacquer-deep);
+      font: 500 12px/1 var(--sans);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding-left: calc(36px + 0.3em);
+      cursor: pointer;
+      transition: background .25s, transform .25s;
+    }
+    .btn-solid:hover, .btn-solid:focus-visible { background: var(--gold); }
+    .btn-solid:active { transform: scale(.98); }
+    .rsvp-by {
+      margin: 16px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--cream-dim);
+    }
+
+    /* FAQ */
+    .faq { margin: 36px 0 0; text-align: left; }
+    .faq details { border-top: 1px solid rgba(246,233,223,.14); }
+    .faq details:last-child { border-bottom: 1px solid rgba(246,233,223,.14); }
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 14px 0;
+      cursor: pointer;
+      list-style: none;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--cream);
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "";
+      flex: none;
+      width: 12px;
+      height: 12px;
+      background:
+        linear-gradient(var(--gold), var(--gold)) center / 12px 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) center / 1px 12px no-repeat;
+      transition: transform .3s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p {
+      margin: 0;
+      padding: 0 28px 20px 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--cream-dim);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      padding: 48px 24px calc(56px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer .mono {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 28px;
+      color: var(--cream);
+    }
+    .footer .mono span { color: var(--gold); font-style: normal; padding: 0 .1em; }
+    .footer p { margin: 8px 0 0; font-size: 11px; letter-spacing: .3em; color: var(--cream-dim); padding-left: .3em; }
+
+    /* ---------- Scroll motion (Apple-style, scroll-linked) ----------
+       Without JS or with reduced motion, the page is a plain stack. */
+    .hero__shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Hero stays fixed and dissolves in place; the venue scrolls over a fixed red backdrop */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(to bottom, #1e0709 0%, var(--lacquer-deep) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .motion .backdrop { display: block; }
+    .motion .hero-track { height: 160vh; height: 160svh; }
+    .motion .hero { position: fixed; inset: 0; z-index: 1; }
+    .motion .hero__photo { overflow: hidden; will-change: transform; transform-origin: 50% 40%; }
+    .motion .hero__top, .motion .hero__bottom { will-change: transform, opacity; }
+    .motion .venue-section { position: relative; z-index: 2; background: transparent; }
+    .motion .fade { opacity: 0; will-change: transform, opacity; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="hero-track">
+    <section class="hero" aria-label="Save the date">
+      <div class="hero__photo">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/hero-mobile.jpg" />
+          <img src="assets/hero.jpg" alt="Gabriel and Edna cheek to cheek, smiling, framed by a red heart of light" />
+        </picture>
+      </div>
+      <div class="hero__shade"></div>
+
+      <header class="hero__top">
+        <p class="kicker reveal d1">The wedding of</p>
+        <h1 class="names reveal d2">Gabriel<span class="amp">&amp;</span>Edna</h1>
+      </header>
+
+      <div class="hero__bottom">
+        <p class="place reveal d3">Save the Date</p>
+        <div class="rule reveal d3"></div>
+        <p class="date reveal d4">23<sup>rd</sup> October 2027</p>
+
+        <ul class="countdown reveal d5" id="countdown" aria-label="Countdown to the wedding">
+          <li><b data-unit="days">—</b><span>Days</span></li>
+          <li><b data-unit="hours">—</b><span>Hours</span></li>
+          <li><b data-unit="mins">—</b><span>Mins</span></li>
+        </ul>
+
+        <a class="scroll-cue reveal d6" href="#details" aria-label="Scroll to details">
+          <svg width="18" height="26" viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M9 1v22M2 16l7 7 7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <section class="venue-section" id="details" aria-labelledby="venue-title">
+      <div class="fade">
+        <span class="xi" aria-hidden="true">囍</span>
+        <p class="kicker">Join us at</p>
+        <h2 class="venue-name" id="venue-title">Red House Seafood</h2>
+        <p class="venue-sub">Grand Copthorne Waterfront</p>
+      </div>
+      <address class="venue-address fade">392 Havelock Road<br />Singapore 169663</address>
+      <a class="btn fade" href="https://www.google.com/maps/search/?api=1&amp;query=Red+House+Seafood+Grand+Copthorne+Waterfront+Singapore" target="_blank" rel="noopener">
+        Open in Maps
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
+      </a>
+    </section>
+    <div class="hairline" aria-hidden="true"></div>
+
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-inner">
+        <p class="kicker fade">The Evening</p>
+        <h2 class="section-title fade" id="schedule-title">Schedule</h2>
+        <ol class="timeline">
+          <li class="fade"><time>6:30 pm</time><div><h3>Guest Arrival</h3><p>Drinks and light bites as you arrive.</p></div></li>
+          <li class="fade"><time>7:30 pm</time><div><h3>March-In</h3><p>The couple's grand entrance.</p></div></li>
+          <li class="fade"><time>8:00 pm</time><div><h3>Dinner</h3><p>Chinese banquet dinner.</p></div></li>
+          <li class="fade"><time>9:00 pm</time><div><h3>Yam Seng</h3><p>Raise your glass for the toast.</p></div></li>
+          <li class="fade"><time>10:30 pm</time><div><h3>Farewell</h3><p>Thank you for celebrating with us.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="hairline" aria-hidden="true"></div>
+
+    <section class="section" id="dress-code" aria-labelledby="dress-title">
+      <div class="section-inner">
+        <p class="kicker fade">What to Wear</p>
+        <h2 class="section-title fade" id="dress-title">Dress Code</h2>
+        <p class="dress-name fade">Smart Formal</p>
+        <p class="dress-notes fade">Dress up and feel your best. We'd kindly ask you to avoid all-white or all-black outfits.</p>
+      </div>
+    </section>
+
+    <div class="hairline" aria-hidden="true"></div>
+
+    <section class="section" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="section-inner">
+        <p class="kicker fade">Kindly Reply</p>
+        <h2 class="section-title fade" id="rsvp-title">Will you join us?</h2>
+        <!-- RSVP: hook this button up to a form/link later -->
+        <button type="button" class="btn-solid fade" id="rsvp-button">RSVP</button>
+        <p class="rsvp-by fade">Please reply by 31st July 2027</p>
+      </div>
+    </section>
+
+    <div class="hairline" aria-hidden="true"></div>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-inner">
+        <p class="kicker fade">Good to Know</p>
+        <h2 class="section-title fade" id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details class="fade">
+            <summary>How do I get there?</summary>
+            <p>The nearest MRT is Havelock (Thomson–East Coast Line), a short walk to Grand Copthorne Waterfront. Taxis and ride-hailing can drop you at the hotel lobby.</p>
+          </details>
+          <details class="fade">
+            <summary>Is there parking?</summary>
+            <p>Yes, parking is available at Grand Copthorne Waterfront Hotel.</p>
+          </details>
+          <details class="fade">
+            <summary>Can I bring a plus-one?</summary>
+            <p>Our celebration is intimate, so we can only accommodate guests named on your invitation. Thank you for understanding.</p>
+          </details>
+          <details class="fade">
+            <summary>Are children welcome?</summary>
+            <p>We'll share more details with your formal invitation.</p>
+          </details>
+          <details class="fade">
+            <summary>When should I RSVP by?</summary>
+            <p>Please let us know by 31st July 2027 so we can plan the seating.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="mono fade">G<span>&amp;</span>E</div>
+      <p class="fade">23 · 10 · 2027</p>
+    </footer>
+  </main>
+
+  <script>
+    // Scroll-linked motion: hero pins, recedes and dims; venue lines rise in.
+    (function scrollMotion() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.documentElement.classList.add("motion");
+
+      const hero = document.querySelector(".hero");
+      const backdrop = document.querySelector(".backdrop");
+      const photo = document.querySelector(".hero__photo");
+      const top = document.querySelector(".hero__top");
+      const bottom = document.querySelector(".hero__bottom");
+      const fades = [...document.querySelectorAll(".fade")];
+
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const ease = (t) => 1 - Math.pow(1 - t, 3); // easeOutCubic
+      let ticking = false;
+
+      function update() {
+        ticking = false;
+        const vh = window.innerHeight;
+        const y = window.scrollY;
+        const p = clamp(y / (vh * 0.85));   // hero timeline: first ~85% of a screen of scrolling
+
+        // Photo gently recedes and rounds its corners, then dissolves in place
+        const e = ease(p);
+        photo.style.transform = `scale(${1 - 0.1 * e})`;
+        photo.style.borderRadius = `${28 * e}px`;
+        const heroOpacity = 1 - clamp((p - 0.3) / 0.7);
+        hero.style.opacity = heroOpacity.toFixed(3);
+        hero.style.visibility = heroOpacity < 0.01 ? "hidden" : "visible";
+
+        // Names drift up and fade first; date/countdown fade a touch faster
+        const t1 = ease(clamp(p / 0.45));
+        top.style.opacity = (1 - t1).toFixed(3);
+        top.style.transform = `translateY(${-48 * t1}px)`;
+        const t2 = ease(clamp(p / 0.3));
+        bottom.style.opacity = (1 - t2).toFixed(3);
+        bottom.style.transform = `translateY(${36 * t2}px) scale(${1 - 0.04 * t2})`;
+
+        // Background warms from black into deep red as the venue arrives
+        backdrop.style.opacity = clamp((y - vh * 0.5) / (vh * 1.1)).toFixed(3);
+
+        // Venue lines: each rises and fades in as it enters the lower third
+        for (const el of fades) {
+          const r = el.getBoundingClientRect();
+          const t = ease(clamp((vh * 0.98 - r.top) / (vh * 0.32)));
+          el.style.opacity = t.toFixed(3);
+          el.style.transform = `translateY(${(1 - t) * 40}px)`;
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    })();
+
+    // ---- Edit this to your real date/time (local time of the wedding) ----
+    const WEDDING_DATE = new Date("2027-10-23T00:00:00+08:00"); // Singapore time
+
+    (function countdown() {
+      const els = {
+        days: document.querySelector('[data-unit="days"]'),
+        hours: document.querySelector('[data-unit="hours"]'),
+        mins: document.querySelector('[data-unit="mins"]'),
+      };
+      function tick() {
+        let diff = Math.max(0, WEDDING_DATE - Date.now());
+        const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+        const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+        const m = Math.floor(diff / 6e4);
+        els.days.textContent = d;
+        els.hours.textContent = String(h).padStart(2, "0");
+        els.mins.textContent = String(m).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
+  </script>
+</body>
+</html>

@@ -9,56 +9,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/sample-3/toast-dance-0.webp" />
+  <link rel="preload" as="image" href="assets/sample-3/hero-vector-1.svg" />
   <link rel="stylesheet" href="assets/sample-3.css" />
+  <link rel="stylesheet" href="assets/title-ticket.css" />
   <script src="assets/sample-3.js" defer></script>
+  <script src="assets/title-variations.js" defer></script>
+  <script src="assets/map-config.js" defer></script>
+  <script src="assets/venue-map.js" defer></script>
 </head>
 <body>
   <main class="invitation">
     <section class="hero" aria-label="Gabriel and Edna — Save the date">
-      <svg class="arched-title" viewBox="0 0 500 160" role="img" aria-label="Save the date">
-        <defs><path id="title-arc" d="M58 145 C95 -14 405 -14 442 145" /></defs>
-        <text><textPath href="#title-arc" startOffset="50%" text-anchor="middle">SAVE THE DATE</textPath></text>
-      </svg>
+      <div class="hero-title">
+        <div class="title-design title-05" role="img" aria-label="Save the date — Gabriel and Edna, 23 October 2027">
+          <div class="ticket-title"><span class="ticket-side">23 OCT</span><div><small>GABRIEL + EDNA</small><strong>SAVE THE DATE</strong></div><span class="ticket-side">2027</span></div>
+        </div>
+      </div>
       <div class="hero-scene">
-        <h1 class="couple-names"><span>Gabriel</span><span class="amp">&amp;</span><span>Edna</span></h1>
-        <div class="toast-animation" id="toast-animation" data-frame="1" role="img" aria-label="A hand-drawn Gabriel and Edna dancing on a coupe glass, raising a toast">
-          <img src="assets/sample-3/toast-dance-0.webp" width="627" height="836" alt="" fetchpriority="high" />
-          <img src="assets/sample-3/toast-dance-1.webp" width="627" height="836" alt="" hidden />
-          <img src="assets/sample-3/toast-dance-2.webp" width="627" height="836" alt="" hidden />
+        <h1 class="visually-hidden">Gabriel &amp; Edna</h1>
+        <div class="toast-animation" id="toast-animation" role="img" aria-label="A hand-drawn Gabriel and Edna dancing on a coupe glass, with their names on either side">
+          <img src="assets/sample-3/hero-vector-1.svg" data-still="assets/sample-3/hero-vector-1.svg" data-animated="assets/sample-3/hero-vector-animated.svg" width="480" height="504" alt="" fetchpriority="high" />
         </div>
       </div>
       <p class="wedding-date"><time datetime="2027-10-23">23 OCTOBER 2027</time></p>
       <p class="hero-venue">Red House Seafood<br /><span>Grand Copthorne Waterfront</span></p>
-      <div class="hero-controls">
-        <button class="animation-toggle" id="animation-toggle" type="button" hidden>Pause animation</button>
-        <a class="scroll-link" href="#details" aria-label="View wedding details">↓</a>
-      </div>
     </section>
 
     <section class="details section" id="details" aria-label="Wedding details">
-      <div class="instant-photo">
-        <div class="camera-sequence" id="camera-sequence" data-state="printed">
-          <img class="instant-camera" src="assets/sample-3/vintage-camera-sketch.webp" width="720" height="540" alt="Loose burgundy pen sketch of a vintage large-format bellows camera" />
-          <span class="camera-flash" aria-hidden="true"></span>
-          <div class="print-window">
-            <figure class="printed-polaroid">
-              <img class="photo-image" src="assets/hero-mobile.jpg" width="1200" height="1800" alt="Gabriel and Edna smiling cheek to cheek in front of a red heart of light" />
-              <svg class="photo-heart left" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 2 18 4 10C6 3 15 2 20 10C24 2 34 2 36 9C38 17 31 24 20 33Z" /></svg>
-              <svg class="photo-heart right" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 33C9 25 2 18 4 10C6 3 15 2 20 10C24 2 34 2 36 9C38 17 31 24 20 33Z" /></svg>
-            </figure>
-          </div>
-          <span class="camera-slot" aria-hidden="true"></span>
-        </div>
-        <button class="photo-replay" id="photo-replay" type="button" hidden>Take another photo</button>
-      </div>
+      <figure class="venue-photo">
+        <img src="assets/hero-mobile.jpg" width="1200" height="1800" loading="lazy" alt="Gabriel and Edna smiling cheek to cheek in front of a red heart of light" />
+      </figure>
       <div class="venue-details">
         <p class="venue-date"><time datetime="2027-10-23">Saturday, 23 October 2027</time></p>
-        <p class="arrival">6:30 PM</p>
+        <p class="arrival">6:00 PM</p>
         <h2>Red House Seafood</h2>
         <p>Grand Copthorne Waterfront</p>
         <address>392 Havelock Road<br />Singapore 169663</address>
-        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Red+House+Seafood+Grand+Copthorne+Waterfront+Singapore" target="_blank" rel="noopener">Open map <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="venue-location">
+        <div class="venue-map" id="venue-map" role="region" aria-label="Map to Red House Seafood at Grand Copthorne Waterfront">
+          <div class="venue-map-canvas" id="venue-map-canvas"></div>
+          <a class="map-fallback" href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+House+Seafood+Grand+Copthorne+Waterfront%2C+392+Havelock+Road%2C+Singapore+169663" target="_blank" rel="noopener">
+            <span>Red House Seafood</span>
+            <small>View in Google Maps ↗</small>
+          </a>
+        </div>
+        <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Red+House+Seafood+Grand+Copthorne+Waterfront%2C+392+Havelock+Road%2C+Singapore+169663" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -67,11 +63,11 @@
     <section class="section schedule" aria-labelledby="schedule-title">
       <h2 id="schedule-title">Schedule</h2>
       <ol>
-        <li><time>6:30 PM</time><span>Guest arrival</span></li>
-        <li><time>7:30 PM</time><span>March-in</span></li>
-        <li><time>8:00 PM</time><span>Dinner</span></li>
-        <li><time>9:00 PM</time><span>Yam seng!</span></li>
-        <li><time>10:30 PM</time><span>Farewell</span></li>
+        <li><time datetime="11:00">11:00 AM</time><span>Solemnization</span></li>
+        <li><time datetime="12:30">12:30 PM</time><span>Tea ceremony &amp; lunch</span></li>
+        <li><time datetime="18:00">6:00 PM</time><span>Cocktail reception</span></li>
+        <li><time datetime="19:00">7:00 PM</time><span>Dinner</span></li>
+        <li><time datetime="22:00">10:00 PM</time><span>Farewell</span></li>
       </ol>
     </section>
 

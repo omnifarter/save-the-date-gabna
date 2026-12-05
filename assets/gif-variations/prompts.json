@@ -1,0 +1,63 @@
+{
+  "tool": "Built-in image_gen",
+  "basePrompt": "Use case: illustration-story. Deliver ONE three-frame animation SPRITE SHEET, exactly THREE equal-width cells in ONE horizontal row, overall aspect ratio 9:4, ideally 2304x1024. Each cell is a COMPLETE portrait wedding illustration with the SAME composition: a giant elegant long-stemmed coupe half filled with wine; a cute adult East/Southeast Asian couple on its rim; the word \"Gabriel\" handlettered at the LEFT of the bowl, \"Edna\" at the RIGHT of the bowl, and a small \"&\" on the stem just below the bowl. Exactly these names, spelled G-a-b-r-i-e-l and E-d-n-a, repeated in all three cells in the same positions and the same charming casual handwriting. All words and the full coupe base fit inside each cell with generous margins. No other text, frame numbers, borders, panel dividers, extra people, screenshots or UI. Style: original spontaneous hand-drawn wedding stationery; sparse burgundy #942c35 ink, imperfect wobbly contours, playful naive faces and solid dark hair. Background a completely uniform flat blush pink #f1bdc2, same colour across every cell. No fine detail, photorealism, gradients, polished vector geometry or dense hatching. A few tiny hearts and music notes above. CRITICAL ANIMATION CONTINUITY: same exact characters and costumes in every cell: groom wears a plain pale long-sleeved collared shirt under a burgundy V-neck waistcoat, burgundy dress trousers and shoes, no tie. Bride wears the same simple pale sleeveless V-neck knee-length dress and burgundy shoes. Do not change clothes, hair, face, fills or body proportions between cells. BOTH people must visibly move across the THREE poses. Lock the glass silhouette, stem, base and name lettering in the exact same locations within each cell. Keep motions clear at phone size. Attached image is character/style reference only, not a layout to copy pixel-for-pixel. ",
+  "variants": [
+    {
+      "id": 1,
+      "name": "Bistro toast",
+      "detail": "Loose lively thin pen drawing, like an intimate French bistro doodle. Couple stands facing each other on coupe rim. Cell1: both lean outward, groom holds glass high left and bride holds small glass out right. Cell2: both lean inward and CLINK their two glasses at the centre above their joined gaze, knees bounce. Cell3: both tip glasses upward while leaning back laughing, bride bends one foot back and groom bends opposite knee. The moving arms and glasses should make an obvious toast sequence. Handlettered names slightly tall and narrow."
+    },
+    {
+      "id": 2,
+      "name": "Little twirl",
+      "detail": "Airy graceful flowing ink doodle, very few loose lines and almost no solid garment fill except groom trousers. Couple dances on coupe rim. Cell1: groom left bends knees and holds bride's hand at shoulder height, bride right faces him with skirt hanging left. Cell2: groom straightens and lifts their joined hands overhead into an arch; bride turns halfway with flowing skirt flared right and kicked foot. Cell3: groom leans gently right, joined hands lower; bride completes the twirl, skirt swings left, free arm extends right. Both people visibly move. Soft curved handlettered names."
+    },
+    {
+      "id": 3,
+      "name": "Sitting pretty",
+      "detail": "Warm charming wax-pencil/crayon doodle, medium-width uneven strokes, sparse open shapes, soft rough edges, not fine scribbles. The couple is SITTING side by side on the rim of the large coupe with legs dangling into the upper bowl. Cell1: both legs swing left, both hold their small wine glasses outward. Cell2: legs swing forward, glasses clink together between them, heads turn inward. Cell3: legs swing right, their shoulders lean together and raised glasses separate. No extra furniture. Keep cup bowl, stem, names fixed. Both figures must visibly swing their legs and arms. Rounded friendly handwritten names."
+    },
+    {
+      "id": 4,
+      "name": "Happy feet",
+      "detail": "Playful bold but wobbly felt-tip doodle, flat shapes and simple expressive faces, a little mischievous energy. Couple stands dancing on coupe rim with room to kick. Cell1: groom leans left and bends both knees, left glass hand high; bride bends right knee backwards and free arm reaches sideways. Cell2: groom straightens and lifts right knee with glass arm horizontal left; bride lifts left knee and free arm overhead. Cell3: groom leans right, lowers knee and raises glass almost overhead; bride kicks right foot back and reaches free arm out right. Distinct visible changes in BOTH dancers. No costume changes. Energetic casual handwritten names."
+    },
+    {
+      "id": 5,
+      "name": "A little kiss",
+      "detail": "Soft romantic loose brush-pen sketch with a few light pink brush washes INSIDE garments only, sparse imperfect outlines, adult cute faces, no intricate detail. Couple stands close on coupe rim. Cell1: they look at each other, groom leans slightly toward bride with glass low at left hip, bride's hand rests on his arm. Cell2: bride leans in and kisses groom's cheek, groom bends knees and tips head toward her, his glass moves upward, one small heart above expands. Cell3: both lean back smiling cheek to cheek, groom's glass raises high left and bride's free hand waves right, her foot kicks back. Both people visibly move. Same outfits and identities across all three cells. Relaxed elegant handwritten names."
+    }
+  ],
+  "export": {
+    "format": "GIF",
+    "loop": "Infinite",
+    "frameDurationsCentiseconds": {
+      "01-bistro-toast": [
+        42,
+        32,
+        46
+      ],
+      "02-little-twirl": [
+        40,
+        40,
+        40
+      ],
+      "03-sitting-pretty": [
+        45,
+        35,
+        45
+      ],
+      "04-happy-feet": [
+        32,
+        32,
+        32
+      ],
+      "05-a-little-kiss": [
+        45,
+        60,
+        50
+      ]
+    }
+  },
+  "correction": "Option 3: removed stray s-shaped marks below each ampersand using built-in image_gen, preserving all other artwork."
+}

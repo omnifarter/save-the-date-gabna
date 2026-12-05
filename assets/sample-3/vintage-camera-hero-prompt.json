@@ -1,0 +1,9 @@
+{
+  "tool": "built-in imagegen",
+  "prompt": "Use case: style-transfer. Edit target image 1: the existing vintage large-format bellows camera. Style reference image 2: the Gabriel and Edna wedding hero illustration. Redraw ONLY the camera to match this hero's charming, bold, flat hand-drawn cartoon artwork. Preserve the same vintage camera silhouette and composition: rear wooden rectangular frame on left, three simple accordion folds in middle, big front lens facing right and slightly toward viewer, round flash bowl upper-right, wooden platform with thin horizontal photo-printing slot near bottom. Same 4:3 composition, camera fills canvas with a small breathing margin, flash near 78% across and 12% down. Truly transparent background. Use warm burgundy #942c35 with simple solid pale blush #f1d3d0 fills, opaque interiors, thick slightly irregular rounded hand-inked contours, generous simple shapes, a burgundy solid lens center with just one small pale highlight. Match the hero's line weight and playful handmade character. No words, lettering, hearts, people or additional props. Remove all fine sketch lines, hatching, grain, blurry shading, repeated scratchy outlines and gradients. Keep it a recognizable vintage bellows camera, not a modern instant camera. Clean crisp silhouette and alpha, no colored fringe. No background or cast shadow.",
+  "references": [
+    "vintage-camera-sketch.webp",
+    "hero-transparent-1.png"
+  ],
+  "postprocess": "Trace silhouettes into two-colour SVG paths matching hero ink and pale fills."
+}

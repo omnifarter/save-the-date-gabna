@@ -26,10 +26,24 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Prepare website
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
         run: |
           mkdir -p _site
           cp index.html _site/index.html
           cp -R assets _site/assets
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          token = os.environ["MAPBOX_PUBLIC_TOKEN"]
+          if not token.startswith("pk."):
+              raise SystemExit("Set the MAPBOX_PUBLIC_TOKEN Actions secret before deploying.")
+          template = Path("assets/map-config.example.js").read_text()
+          config = template.replace('accessToken: ""', 'accessToken: ' + json.dumps(token))
+          Path("_site/assets/map-config.js").write_text(config)
+          PY
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:

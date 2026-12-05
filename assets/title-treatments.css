@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Fraunces:wght@700;900&family=Patrick+Hand&family=Special+Elite&display=swap");
+@import url("title-ticket.css");
+
+.title-gallery { margin: 0; background: #fae4e4; color: #942c35; font: 14px/1.5 "DM Sans", sans-serif; }
+.title-gallery * { box-sizing: border-box; }
+.title-gallery a { color: inherit; text-underline-offset: 4px; }
+.title-gallery a:focus-visible, .title-preview-toolbar a:focus-visible { outline: 2px solid #942c35; outline-offset: 5px; }
+.title-gallery-main { max-width: 1120px; margin: auto; padding: 44px 28px 80px; }
+.title-gallery-intro { max-width: 640px; margin-bottom: 38px; }
+.title-gallery-intro > a { font-size: 12px; }
+.gallery-kicker { margin: 32px 0 8px; letter-spacing: .2em; font-size: 11px; }
+.title-gallery h1 { font: 500 clamp(40px, 6vw, 64px)/1.1 "Caveat", cursive; margin: 0 0 12px; }
+.title-gallery-intro > p:last-child { max-width: 49ch; margin: 0; }
+.title-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.title-option { min-width: 0; background: #f9eeee; border: 1px solid #942c3529; border-radius: 14px; overflow: hidden; scroll-margin-top: 20px; }
+.title-option > header { display: flex; align-items: flex-start; gap: 14px; padding: 20px; min-height: 100px; }
+.option-number { font: 500 30px/1 "Caveat", cursive; }
+.title-option h2 { margin: 0 0 5px; font: 500 15px/1.3 "DM Sans", sans-serif; }
+.title-option header p { margin: 0; font-size: 11px; opacity: .8; }
+.title-specimen { display: flex; flex-direction: column; align-items: center; padding: 22px 26px 26px; background: #f1bdc2; }
+.title-specimen > img { width: 76%; max-width: 300px; height: auto; margin-top: -22px; }
+.title-specimen > p { margin: 9px 0 0; font: 500 15px "Barlow Condensed", sans-serif; letter-spacing: .1em; }
+.title-preview-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 17px 20px; font-size: 12px; }
+.title-design svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.title-design .title-heart { width: 10cqw; height: 10cqw; fill: currentColor; stroke: none; }
+.note-title { position: relative; width: 91%; transform: rotate(-4deg); font: 600 14cqw/1.1 "Caveat", cursive; }
+.note-title svg { display: block; width: 87%; margin: -2px auto 0; }
+.serif-title { font: 400 11cqw/.78 "DM Serif Display", serif; text-align: left; transform: rotate(-3deg); }
+.serif-title span { display: block; }
+.serif-title i { font-size: 7cqw; font-weight: 400; }
+.serif-title strong { display: block; margin-top: 10px; font-size: 18cqw; font-weight: 400; letter-spacing: -.045em; }
+.ribbon-title { position: relative; width: 100%; display: grid; place-items: center; }
+.ribbon-title svg { width: 100%; }
+.ribbon-title span { position: absolute; top: 28%; font: 400 10cqw/1 "Patrick Hand", cursive; transform: rotate(-1deg); }
+.date-first-title { display: flex; flex-direction: column; align-items: center; }
+.date-first-title > span { font: 500 8cqw/1 "Caveat", cursive; transform: rotate(-5deg); }
+.date-first-title > strong { margin-top: 7px; font: 600 17cqw/.9 "Barlow Condensed", sans-serif; letter-spacing: .025em; }
+.date-first-title strong span { padding: 0 .07em; font-weight: 500; }
+.circled-title { width: 94%; position: relative; display: grid; place-items: center; transform: rotate(-5deg); }
+.circled-title > svg { width: 100%; }
+.circled-title span { position: absolute; font: 600 12cqw "Caveat", cursive; }
+.typewriter-title { display: flex; flex-direction: column; align-items: center; transform: rotate(-2deg); font-family: "Special Elite", monospace; }
+.typewriter-title small { font-size: 3.4cqw; letter-spacing: .12em; }
+.typewriter-title > span { margin-top: 17px; font-size: 8.4cqw; }
+.typewriter-title i { font-size: 5cqw; letter-spacing: -.08em; line-height: .6; font-style: normal; opacity: .65; }
+.retro-title { text-align: left; font: 900 12cqw/.8 "Fraunces", serif; letter-spacing: -.055em; transform: rotate(-5deg); }
+.retro-title > span { display: block; }
+.retro-title strong { display: flex; align-items: center; gap: 4cqw; font-size: 20cqw; font-weight: 900; margin-top: 9px; }
+.retro-title .title-heart { transform: rotate(15deg); }
+.collage-title { display: flex; align-items: center; justify-content: center; gap: 2cqw; }
+.collage-title > * { display: block; background: #f9e9db; padding: 5px 12px 8px; box-shadow: 1px 3px 0 #942c3520; }
+.collage-title > span { font: 400 11cqw "Patrick Hand", cursive; transform: rotate(-8deg) translateY(-6px); }
+.collage-title > em { font: italic 8cqw "DM Serif Display", serif; transform: rotate(6deg) translateY(8px); padding-inline: 10px; }
+.collage-title > strong { font: 400 11cqw "DM Serif Display", serif; transform: rotate(-3deg) translateY(-1px); }
+.seal-title { width: 100%; position: relative; display: grid; place-items: center; }
+.seal-title > svg { width: 100%; stroke-width: 2; }
+.seal-title > div { position: absolute; display: flex; flex-direction: column; align-items: center; font: 400 7.5cqw/.9 "DM Serif Display", serif; transform: rotate(-6deg); }
+.seal-title small { font: inherit; }
+.seal-title span { font: 500 6cqw/.9 "Caveat", cursive; }
+.seal-title strong { font: inherit; }
+.title-preview-toolbar { position: fixed; z-index: 10; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 9px 18px; width: max-content; max-width: calc(100% - 24px); padding: 12px 18px; border: 1px solid #942c3540; border-radius: 14px; background: #fff7ef; color: #942c35; box-shadow: 0 3px 20px #942c351a; font: 12px/1.5 "DM Sans", sans-serif; }
+.title-preview-toolbar a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 650px) {
+  .title-gallery-main { padding: 28px 16px 56px; }
+  .title-gallery-grid { grid-template-columns: 1fr; gap: 22px; }
+  .title-specimen { padding-inline: 18px; }
+}

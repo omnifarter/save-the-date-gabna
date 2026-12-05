@@ -1,0 +1,14 @@
+.hero-title { width: min(100%, 460px); flex: none; margin: 0 0 -22px; }
+.title-design { width: 100%; height: 148px; position: relative; display: grid; place-items: center; container-type: inline-size; color: #942c35; text-align: center; }
+.title-design * { box-sizing: border-box; }
+.ticket-title { position: relative; width: 94%; display: flex; justify-content: space-between; align-items: center; padding: 17px 10px; border: 2px solid currentColor; border-radius: 16px 5px 15px 4px; transform: rotate(-3deg); }
+.ticket-title::before, .ticket-title::after { position: absolute; content: ""; width: 14px; height: 22px; top: calc(50% - 11px); border: 2px solid currentColor; border-radius: 50%; background: #f1bdc2; }
+.ticket-title::before { left: -9px; border-left-color: transparent; }
+.ticket-title::after { right: -9px; border-right-color: transparent; }
+.ticket-title > div { padding: 1px 12px; border-inline: 1px dashed currentColor; }
+.ticket-title small { display: block; font: 400 2.6cqw "DM Sans", sans-serif; letter-spacing: .12em; }
+.ticket-title strong { display: block; margin-top: 5px; font: 600 7.8cqw "Barlow Condensed", sans-serif; white-space: nowrap; }
+.ticket-side { writing-mode: vertical-rl; font: 500 3cqw "Barlow Condensed", sans-serif; letter-spacing: .1em; }
+@media (max-width: 650px) {
+  .title-design { height: 132px; }
+}

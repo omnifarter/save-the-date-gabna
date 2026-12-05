@@ -1,0 +1,9 @@
+{
+  "tool": "built-in imagegen",
+  "prompt": "Use case: precise-object-edit / style-transfer. Edit the camera illustration to be a vintage Polaroid-style INSTANT CAMERA, replacing the large-format bellows camera. Reference image 1 is the camera being replaced; reference image 2 is the wedding hero art whose graphic style to match. Make a cute recognizable 1970s/1980s box-shaped instant camera, viewed almost directly from the front with just a hint of perspective: softly rounded chunky rectangular body, gently sloping upper housing, large round lens in the centre, tiny viewfinder, shutter button, built-in rectangular flash high on the right (around 78% across, 17% down), wide horizontal photo-ejection slot near bottom at 93% image height, solid base. NO bellows, NO wooden rails or platform, NO detached round flash bowl. Keep the entire camera in a 4:3 canvas with small breathing margins; it fills most of the canvas. No photo emerging in this asset; website will animate the photo separately. Use hero's flat two-colour palette: burgundy #942c35 and opaque pale blush #f1d3d0, with thick slightly wobbly, rounded handmade ink outlines and simple bold shapes. A little uneven charming linework; avoid perfect mechanical geometry. Simplified details, clean crisp edges, no hatching, texture, shading, gradients, blur, labels, logos, text, hearts or decorative props. Truly transparent background with no shadow or fringe. Make it feel like the camera and dancing couple belong to the same handdrawn wedding invitation.",
+  "references": [
+    "vintage-camera-hero.png",
+    "hero-transparent-1.png"
+  ],
+  "postprocess": "Two-colour vector tracing with matching hero palette."
+}

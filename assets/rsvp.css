@@ -22,6 +22,7 @@
 .rsvp-events .rsvp-choice > span { display: flex; flex-direction: column; gap: 3px; }
 .rsvp-events small { font: 400 11px/1.4 var(--body); color: var(--wine-soft); }
 .rsvp-dialog .rsvp-help { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--wine-soft); }
+.rsvp-dialog .rsvp-update-notice { margin: 0 0 16px; }
 .rsvp-form .rsvp-spaced { margin-top: 20px; }
 .rsvp-dietary { margin-top: 20px; }
 .rsvp-dietary summary { padding: 4px 0; font: 400 12px/1.5 var(--body); cursor: pointer; }

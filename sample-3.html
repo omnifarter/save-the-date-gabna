@@ -105,9 +105,14 @@
         <button class="rsvp-close" id="rsvp-close" type="button" aria-label="Close RSVP">×</button>
         <p class="rsvp-couple">Gabriel &amp; Edna</p>
         <div class="rsvp-progress" aria-hidden="true"><span></span></div>
-        <h2 class="rsvp-question" id="rsvp-question" tabindex="-1">What’s your name?</h2>
+        <h2 class="rsvp-question" id="rsvp-question" tabindex="-1">What’s your phone number?</h2>
         <form class="rsvp-form" id="rsvp-form" novalidate>
-          <div data-rsvp-step="name">
+          <div data-rsvp-step="phone">
+            <label class="rsvp-field"><span class="visually-hidden">Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="30" required /></label>
+            <p class="rsvp-help">Use the same number if you’ve replied before.</p>
+          </div>
+          <p class="rsvp-help rsvp-update-notice" id="rsvp-update-notice" hidden>We found your RSVP. You can update your answers below.</p>
+          <div data-rsvp-step="name" hidden>
             <label class="rsvp-field"><span class="visually-hidden">Full name</span><input name="fullName" autocomplete="name" placeholder="Your full name" maxlength="100" required /></label>
             <p class="rsvp-help">Use the name on your invitation.</p>
           </div>
@@ -127,12 +132,8 @@
               </div>
             </div>
           </fieldset>
-          <div data-rsvp-step="contact" hidden>
-            <label class="rsvp-field"><span class="visually-hidden">Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="30" required /></label>
-            <details class="rsvp-dietary" id="rsvp-dietary">
-              <summary>Add dietary requirements (optional)</summary>
-              <label class="rsvp-field"><span class="visually-hidden">Dietary requirements</span><textarea name="dietary" maxlength="700" placeholder="Anything we should know?"></textarea></label>
-            </details>
+          <div data-rsvp-step="dietary" id="rsvp-dietary" hidden>
+            <label class="rsvp-field"><span class="visually-hidden">Dietary requirements (optional)</span><textarea name="dietary" maxlength="700" placeholder="Anything we should know? (optional)"></textarea></label>
           </div>
           <div data-rsvp-step="review" hidden><dl class="rsvp-review" id="rsvp-review"></dl></div>
           <div class="rsvp-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>

@@ -1,4 +1,4 @@
-/* Google Apps Script web app: append-only, private RSVP response sheet. */
+/* Google Apps Script web app: private RSVP sheet, one response per phone number. */
 const RSVP_SETTINGS = Object.freeze({
   spreadsheetId: "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
   sheetName: "RSVP Responses",
@@ -16,6 +16,7 @@ function setupRsvpSheet() {
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, RSVP_HEADERS.length).setBackground("#942c35").setFontColor("#ffffff").setFontWeight("bold");
   sheet.getRange("A:A").setNumberFormat("yyyy-mm-dd hh:mm:ss");
+  sheet.getRange("D:D").setNumberFormat("@");
   sheet.setColumnWidth(1, 165);
   sheet.setColumnWidth(2, 285);
   sheet.setColumnWidth(3, 180);
@@ -58,25 +59,74 @@ function cellText_(value) {
   return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
 }
 
+// Ignore visual formatting; local eight-digit numbers use Singapore's country code.
+// Free-form values remain supported, without phone-format validation.
+function phoneKey_(value) {
+  const text = String(value).normalize("NFKC").trim();
+  if (/^\+?[\d\s().-]+$/.test(text) && /\d/.test(text)) {
+    let digits = text.replace(/\D/g, "");
+    if (digits.startsWith("00")) digits = digits.slice(2);
+    return digits.length === 8 ? "65" + digits : digits;
+  }
+  return text.toLowerCase().replace(/\s+/g, " ");
+}
+
+function responseSheet_() {
+  const sheet = SpreadsheetApp.openById(RSVP_SETTINGS.spreadsheetId).getSheetByName(RSVP_SETTINGS.sheetName);
+  if (!sheet) throw new Error("The response sheet has not been set up.");
+  checkHeaders_(sheet);
+  return sheet;
+}
+
+function findPhoneRow_(sheet, phone) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return 0;
+  const key = phoneKey_(phone);
+  const matches = [];
+  sheet.getRange(2, 4, lastRow - 1, 1).getDisplayValues().forEach((row, index) => {
+    if (phoneKey_(row[0]) === key) matches.push(index + 2);
+  });
+  // Leave historic duplicates untouched rather than silently choosing someone's reply.
+  if (matches.length > 1) throw new Error("We found more than one reply for this number. Please contact Gabriel or Edna.");
+  return matches[0] || 0;
+}
+
+function lookupRsvp_(phone) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = responseSheet_();
+    const rowNumber = findPhoneRow_(sheet, phone);
+    if (!rowNumber) return { found: false };
+    const row = sheet.getRange(rowNumber, 1, 1, RSVP_HEADERS.length).getDisplayValues()[0];
+    const yes = row[4] === "Yes";
+    return { found: true, entry: {
+      fullName: row[2], attendance: yes ? "yes" : "no",
+      events: yes ? ["solemnization", "tea_lunch", "dinner"].filter((event, index) => row[index + 6] === "Yes") : [],
+      dietary: yes ? row[9] : "",
+    } };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function saveRsvp_(entry) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sheet = SpreadsheetApp.openById(RSVP_SETTINGS.spreadsheetId).getSheetByName(RSVP_SETTINGS.sheetName);
-    if (!sheet) throw new Error("The response sheet has not been set up.");
-    checkHeaders_(sheet);
-    const lastRow = sheet.getLastRow();
-    if (lastRow > 1 && sheet.getRange(2, 2, lastRow - 1, 1).createTextFinder(entry.requestId).matchEntireCell(true).findNext()) return;
-    const cache = CacheService.getScriptCache();
-    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, entry.phone);
-    const key = "rsvp:" + Utilities.base64EncodeWebSafe(digest);
-    if (cache.get(key)) throw new Error("Please wait a moment before sending another response.");
-    const row = [new Date(), entry.requestId, cellText_(entry.name), cellText_(entry.phone), entry.yes ? "Yes" : "No", entry.count,
+    const sheet = responseSheet_();
+    const rowNumber = findPhoneRow_(sheet, entry.phone);
+    const existing = rowNumber ? sheet.getRange(rowNumber, 1, 1, RSVP_HEADERS.length).getValues()[0] : null;
+    // A retry of a completed request must not create or rewrite another row.
+    if (existing && existing[1] === entry.requestId) return { updated: true };
+    const row = [existing ? existing[0] : new Date(), entry.requestId, cellText_(entry.name), cellText_(entry.phone), entry.yes ? "Yes" : "No", entry.count,
       entry.events.includes("solemnization") ? "Yes" : "No", entry.events.includes("tea_lunch") ? "Yes" : "No", entry.events.includes("dinner") ? "Yes" : "No",
       cellText_(entry.dietary), cellText_(entry.message)];
-    sheet.appendRow(row);
+    const destination = rowNumber || sheet.getLastRow() + 1;
+    sheet.getRange(destination, 4).setNumberFormat("@");
+    sheet.getRange(destination, 1, 1, RSVP_HEADERS.length).setValues([row]);
     SpreadsheetApp.flush();
-    cache.put(key, "1", 30);
+    return { updated: !!rowNumber };
   } finally {
     lock.releaseLock();
   }
@@ -94,17 +144,27 @@ function doPost(event) {
   const origin = parameters.returnOrigin;
   if (!RSVP_SETTINGS.allowedOrigins.includes(origin)) return HtmlService.createHtmlOutput("This invitation origin is not allowed.");
   const requestId = /^[a-zA-Z0-9-]{20,80}$/.test(parameters.requestId || "") ? parameters.requestId : "";
+  // Keep the currently published form working while the new frontend is rolled out.
+  const action = parameters.action || "save";
+  const envelope = { channel: "gabna-rsvp", protocolVersion: 2, action, requestId };
   try {
-    const entry = validateRsvp_(parameters, event.parameters || {});
-    saveRsvp_(entry);
-    return receipt_(origin, { channel: "gabna-rsvp", requestId: entry.requestId, ok: true });
+    if (!requestId) throw new Error("Please refresh the invitation and try again.");
+    if (parameters.website) throw new Error("We couldn’t save this response. Please try again.");
+    let result;
+    if (action === "lookup") {
+      result = lookupRsvp_(text_(parameters.phone, "your phone number", 30, true));
+    } else if (action === "save") {
+      result = saveRsvp_(validateRsvp_(parameters, event.parameters || {}));
+    } else {
+      throw new Error("Please refresh the invitation and try again.");
+    }
+    return receipt_(origin, { ...envelope, ok: true, ...result });
   } catch (error) {
-    // Only validation and rate-limit errors are shown to guests; never expose sheet details.
-    const message = /^(Please |We couldn’t)/.test(error.message || "") ? error.message : "We couldn’t save your RSVP. Please try again in a moment.";
-    return receipt_(origin, { channel: "gabna-rsvp", requestId, ok: false, message });
+    const message = /^(Please |We couldn’t|We found more than one)/.test(error.message || "") ? error.message : "We couldn’t save your RSVP. Please try again in a moment.";
+    return receipt_(origin, { ...envelope, ok: false, message });
   }
 }
 
 function doGet() {
-  return HtmlService.createHtmlOutput("The wedding RSVP endpoint is ready. Submit your response from the invitation website.");
+  return HtmlService.createHtmlOutput("The wedding RSVP endpoint is ready (version 2). Submit your response from the invitation website.");
 }

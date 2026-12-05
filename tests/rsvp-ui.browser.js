@@ -1,0 +1,103 @@
+// Run against a local preview with agent-browser eval --stdin < this file.
+// All form transport is intercepted; this test never sends real RSVP data.
+(() => {
+  const form = document.getElementById('rsvp-form');
+  const next = document.getElementById('rsvp-next');
+  const back = document.getElementById('rsvp-back');
+  const send = form.querySelector('[type="submit"]');
+  const question = document.getElementById('rsvp-question');
+  const status = document.getElementById('rsvp-status');
+  const submissions = [];
+  const assert = (condition, label) => { if (!condition) throw new Error(label); };
+  const originalSubmit = HTMLFormElement.prototype.submit;
+  HTMLFormElement.prototype.submit = function () { submissions.push(new FormData(this)); };
+  const last = () => submissions.at(-1);
+  const reply = (data, origin = 'https://script.google.com') => window.dispatchEvent(new MessageEvent('message', { origin, data: {
+    channel: 'gabna-rsvp', protocolVersion: 2, action: last().get('action'), requestId: last().get('requestId'), ok: true, ...data,
+  } }));
+  const stored = { fullName: 'Existing Guest', attendance: 'yes', events: ['dinner'], dietary: 'Vegetarian' };
+  try {
+    document.getElementById('rsvp-open').click();
+    assert(question.textContent === 'What’s your phone number?', 'Phone must be first');
+    next.click();
+    assert(submissions.length === 0, 'Empty phone must not look up');
+    form.elements.phone.value = 'TEST ONLY';
+    next.click();
+    assert(last().get('action') === 'lookup', 'First request must look up');
+    assert(!last().has('fullName'), 'Lookup should only send phone and metadata');
+    const requests = submissions.length;
+    next.click();
+    assert(submissions.length === requests, 'Repeated clicks while pending must be ignored');
+    reply({ found: false }, 'https://untrusted.example');
+    assert(question.textContent === 'What’s your phone number?' && next.disabled, 'Untrusted replies must be ignored');
+    reply({ found: false, requestId: 'incorrect' });
+    assert(next.disabled, 'Wrong request IDs must be ignored');
+    reply({ found: false });
+    assert(question.textContent === 'What’s your name?' && form.elements.fullName.value === '', 'Unknown phones must start with empty answers');
+    form.elements.fullName.value = '<img src=x onerror=alert(1)>';
+    next.click();
+    form.querySelector('[name="attendance"][value="yes"]').click();
+    next.click();
+    next.click();
+    assert(question.textContent === 'What will you join us for?', 'At least one event is required');
+    form.querySelector('[name="events"][value="dinner"]').click();
+    next.click();
+    assert(question.textContent === 'Any dietary requirements?', 'Accepted flow should offer optional dietary step');
+    next.click();
+    assert(send.textContent === 'Send RSVP' && !send.disabled, 'Unknown number must show Send RSVP');
+    assert(!document.getElementById('rsvp-review').querySelector('img'), 'Review must treat answers as text');
+    send.click();
+    assert(last().get('action') === 'save' && last().get('phone') === 'TEST ONLY', 'Free-form phone must save');
+    assert(!last().has('email') && !last().has('guests') && !last().has('otherGuests'), 'No email or guest fields should be submitted');
+    const saveId = last().get('requestId');
+    reply({ ok: false, message: 'Please try again.' });
+    send.click();
+    assert(last().get('requestId') === saveId, 'Retries must reuse save ID');
+    reply({ updated: false });
+    assert(!document.getElementById('rsvp-success').hidden, 'Save must show confirmation only after acknowledgment');
+    document.getElementById('rsvp-close').click();
+    document.getElementById('rsvp-open').click();
+    assert(question.textContent === 'What’s your phone number?', 'Reopening after save must support updates');
+    next.click();
+    reply({ found: true, entry: stored });
+    assert(form.elements.fullName.value === stored.fullName, 'Known number must prefill name');
+    assert(form.elements.dietary.value === stored.dietary, 'Known number must prefill dietary requirements');
+    assert(form.querySelector('[name="events"][value="dinner"]').checked, 'Known number must prefill events');
+    assert(!document.getElementById('rsvp-update-notice').hidden, 'Known number must show update notice');
+    next.click();
+    form.querySelector('[name="attendance"][value="no"]').click();
+    next.click();
+    assert(question.textContent === 'Everything look right?', 'Decline must skip events and dietary');
+    assert(send.textContent === 'Update RSVP', 'Known number must show Update RSVP');
+    send.click();
+    assert(!last().has('events') && !last().has('dietary'), 'Decline must omit attendance details');
+    reply({ updated: true });
+    assert(document.querySelector('#rsvp-success p').textContent.includes('updated'), 'Update needs correct confirmation');
+    document.getElementById('rsvp-close').click();
+    document.getElementById('rsvp-open').click();
+    form.elements.phone.value = '8123 4567';
+    next.click();
+    reply({ found: true, entry: stored });
+    back.click();
+    form.elements.phone.value = '+65 (8123) 4567';
+    const beforeEquivalent = submissions.length;
+    next.click();
+    assert(submissions.length === beforeEquivalent, 'Formatting-only edits should keep the loaded draft');
+    back.click();
+    form.elements.phone.value = 'DIFFERENT NUMBER';
+    next.click();
+    assert(form.elements.fullName.value === '' && form.elements.dietary.value === '', 'Switching numbers must clear previous answers');
+    reply({ protocolVersion: 1, found: false });
+    assert(question.textContent === 'What’s your phone number?' && status.textContent.includes('couldn’t'), 'Old backend must fail safely at lookup');
+    assert(!next.disabled, 'Failed lookup must allow retry');
+    next.click();
+    reply({ found: true, entry: { fullName: 'Invalid payload' } });
+    assert(question.textContent === 'What’s your phone number?' && status.textContent.includes('couldn’t'), 'Malformed saved data must not advance');
+    next.click();
+    reply({ found: false });
+    assert(form.elements.fullName.value === '' && document.getElementById('rsvp-update-notice').hidden, 'New identity must stay empty and use create mode');
+    return { passed: true, simulatedRequests: submissions.length, realSubmissions: 0, checks: ['phone first', 'lookup', 'prefill', 'update', 'retry', 'decline', 'phone changes', 'old backend', 'untrusted messages'] };
+  } finally {
+    HTMLFormElement.prototype.submit = originalSubmit;
+  }
+})()

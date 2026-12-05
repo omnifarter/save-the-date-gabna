@@ -12,10 +12,13 @@
   <link rel="preload" as="image" href="assets/sample-3/hero-vector-1.svg" />
   <link rel="stylesheet" href="assets/sample-3.css" />
   <link rel="stylesheet" href="assets/title-ticket.css" />
+  <link rel="stylesheet" href="assets/rsvp.css" />
   <script src="assets/sample-3.js" defer></script>
   <script src="assets/title-variations.js" defer></script>
   <script src="assets/map-config.js" defer></script>
   <script src="assets/venue-map.js" defer></script>
+  <script src="assets/rsvp-config.js" defer></script>
+  <script src="assets/rsvp.js" defer></script>
 </head>
 <body>
   <main class="invitation">
@@ -97,7 +100,58 @@
     <section class="section rsvp" aria-labelledby="rsvp-title">
       <h2 id="rsvp-title">RSVP</h2>
       <p>Please reply by 31 July 2027</p>
-      <p class="rsvp-note">RSVP details will follow with your formal invitation.</p>
+      <button class="rsvp-launch" id="rsvp-open" type="button">Reply to invitation</button>
+      <dialog class="rsvp-dialog" id="rsvp-dialog" aria-labelledby="rsvp-question">
+        <button class="rsvp-close" id="rsvp-close" type="button" aria-label="Close RSVP">×</button>
+        <p class="rsvp-couple">Gabriel &amp; Edna</p>
+        <div class="rsvp-progress" aria-hidden="true"><span></span></div>
+        <h2 class="rsvp-question" id="rsvp-question" tabindex="-1">What’s your name?</h2>
+        <form class="rsvp-form" id="rsvp-form" novalidate>
+          <div data-rsvp-step="name">
+            <label class="rsvp-field"><span class="visually-hidden">Full name</span><input name="fullName" autocomplete="name" placeholder="Your full name" maxlength="100" required /></label>
+            <p class="rsvp-help">Use the name on your invitation.</p>
+          </div>
+          <div data-rsvp-step="attendance" hidden>
+            <div class="rsvp-options">
+              <label class="rsvp-choice"><input type="radio" name="attendance" value="yes" required /><span>Yes, I’ll be there</span></label>
+              <label class="rsvp-choice"><input type="radio" name="attendance" value="no" required /><span>Sorry, I can’t make it</span></label>
+            </div>
+          </div>
+          <fieldset id="rsvp-attending" hidden disabled>
+            <legend class="visually-hidden">Attendance details</legend>
+            <div data-rsvp-step="events" hidden>
+              <div class="rsvp-events">
+                <label class="rsvp-choice"><input type="checkbox" name="events" value="solemnization" /><span>Solemnization<small>11:00 AM</small></span></label>
+                <label class="rsvp-choice"><input type="checkbox" name="events" value="tea_lunch" /><span>Tea ceremony &amp; lunch<small>12:30 PM</small></span></label>
+                <label class="rsvp-choice"><input type="checkbox" name="events" value="dinner" /><span>Cocktail reception &amp; dinner<small>6:00 PM reception · 7:00 PM dinner</small></span></label>
+              </div>
+            </div>
+            <div data-rsvp-step="party" hidden>
+              <label class="rsvp-field"><span>Guests, including you</span><select id="rsvp-guests" name="guests"><option value="1">Just me</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select></label>
+              <label class="rsvp-field rsvp-spaced" id="rsvp-extra-guests" hidden><span>Other guest names</span><textarea id="rsvp-guest-names" name="otherGuests" maxlength="700" disabled></textarea></label>
+              <p class="rsvp-help">Only include guests named on your invitation.</p>
+            </div>
+          </fieldset>
+          <div data-rsvp-step="contact" hidden>
+            <label class="rsvp-field"><span class="visually-hidden">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required /></label>
+            <details class="rsvp-dietary" id="rsvp-dietary">
+              <summary>Add dietary requirements (optional)</summary>
+              <label class="rsvp-field"><span class="visually-hidden">Dietary requirements</span><textarea name="dietary" maxlength="700" placeholder="Anything we should know?"></textarea></label>
+            </details>
+          </div>
+          <div data-rsvp-step="review" hidden><dl class="rsvp-review" id="rsvp-review"></dl></div>
+          <div class="rsvp-honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="rsvp-navigation">
+            <button class="rsvp-back" id="rsvp-back" type="button" hidden>Back</button>
+            <button class="rsvp-next" id="rsvp-next" type="button">Continue</button>
+            <button class="rsvp-submit" type="submit" hidden disabled>Send RSVP</button>
+          </div>
+          <p class="rsvp-opening" id="rsvp-opening" hidden>RSVP submissions will open soon.</p>
+          <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+        <div class="rsvp-success" id="rsvp-success" role="status" tabindex="-1" hidden><span>Thank you!</span><p>Your RSVP has been saved. We’re glad to hear from you.</p></div>
+        <iframe name="rsvp-response" title="RSVP submission receipt" hidden></iframe>
+      </dialog>
     </section>
 
     <section class="section faq" aria-labelledby="faq-title">

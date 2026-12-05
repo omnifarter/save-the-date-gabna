@@ -1,0 +1,49 @@
+.rsvp-launch, .rsvp-next, .rsvp-submit { min-width: 140px; min-height: 48px; padding: 9px 23px; border: 1px solid var(--wine); border-radius: 10px 7px 11px 8px; background: var(--wine); color: #fff7ef; font: 600 25px/1 var(--script); cursor: pointer; }
+.rsvp-launch { margin-top: 24px; }
+.rsvp-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100svh - 32px); margin: auto; padding: 34px 30px 26px; overflow-y: auto; border: 1px solid var(--wine); border-radius: 18px 14px 20px 15px; background: #f8dedd; color: var(--wine); text-align: left; }
+.rsvp-dialog::backdrop { background: #5d1b246b; }
+.rsvp-close { position: absolute; top: 8px; right: 9px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--wine); font: 400 27px/1 var(--body); cursor: pointer; }
+.rsvp-dialog .rsvp-couple { margin: 0; font: 500 26px/1.2 var(--script); }
+.rsvp-progress { height: 3px; margin: 22px 0 27px; border-radius: 3px; background: #942c351c; }
+.rsvp-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--wine); }
+.rsvp-dialog .rsvp-question { margin: 0 0 24px; font: 600 39px/1.08 var(--script); }
+.rsvp-form { margin: 0; }
+.rsvp-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rsvp-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rsvp-field > span { font: 500 13px/1.4 var(--body); }
+.rsvp-field input, .rsvp-field select, .rsvp-field textarea { width: 100%; min-height: 48px; padding: 12px; border: 1px solid #942c3570; border-radius: 8px; background: #fff7ef; color: var(--wine); font: 400 16px/1.4 var(--body); }
+.rsvp-field input::placeholder { color: #9a6a70; }
+.rsvp-field textarea { min-height: 90px; resize: vertical; }
+.rsvp-field input:focus, .rsvp-field select:focus, .rsvp-field textarea:focus { outline: 2px solid var(--wine); outline-offset: 2px; }
+.rsvp-options, .rsvp-events { display: grid; gap: 10px; }
+.rsvp-choice { display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 15px; border: 1px solid #942c3550; border-radius: 10px; background: #fff7ef; font: 400 14px/1.4 var(--body); cursor: pointer; }
+.rsvp-choice:has(input:checked) { background: #efc3c5; border-color: var(--wine); }
+.rsvp-choice input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--wine); }
+.rsvp-events .rsvp-choice > span { display: flex; flex-direction: column; gap: 3px; }
+.rsvp-events small { font: 400 11px/1.4 var(--body); color: var(--wine-soft); }
+.rsvp-dialog .rsvp-help { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--wine-soft); }
+.rsvp-form .rsvp-spaced { margin-top: 20px; }
+.rsvp-dietary { margin-top: 20px; }
+.rsvp-dietary summary { padding: 4px 0; font: 400 12px/1.5 var(--body); cursor: pointer; }
+.rsvp-dietary .rsvp-field { margin-top: 12px; }
+.rsvp-navigation { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.rsvp-back { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--wine); font: 400 13px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.rsvp-back[hidden] + button { margin-left: auto; }
+.rsvp-submit:disabled, .rsvp-next:disabled { opacity: .5; cursor: not-allowed; }
+.rsvp-dialog .rsvp-status { margin: 12px 0 0; font-size: 12px; line-height: 1.6; }
+.rsvp-status:empty { display: none; }
+.rsvp-status[data-error="true"] { font-weight: 500; }
+.rsvp-dialog .rsvp-opening { margin-top: 15px; text-align: right; font-size: 11px; line-height: 1.5; color: var(--wine-soft); }
+.rsvp-review { display: grid; gap: 14px; margin: 0; }
+.rsvp-review > div { padding-bottom: 12px; border-bottom: 1px solid #942c3524; }
+.rsvp-review dt { margin-bottom: 4px; font: 500 11px/1.4 var(--body); color: var(--wine-soft); }
+.rsvp-review dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; font: 400 14px/1.5 var(--body); }
+.rsvp-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.rsvp-success { padding: 15px 0; }
+.rsvp-success > span { font: 600 39px/1.1 var(--script); }
+.rsvp-success:focus { outline: 2px solid var(--wine); outline-offset: 4px; }
+.rsvp-dialog :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .rsvp-dialog { width: calc(100% - 24px); max-height: calc(100svh - 24px); padding: 30px 22px 24px; }
+  .rsvp-dialog .rsvp-question { font-size: 36px; }
+}

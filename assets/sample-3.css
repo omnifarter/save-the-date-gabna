@@ -59,10 +59,12 @@ address { margin-top: 16px; font-size: 12px; line-height: 1.8; font-style: norma
 .swatches { display: flex; justify-content: center; gap: 14px; list-style: none; padding: 0; margin: 24px 0 28px; }
 .swatches li { width: 30px; height: 31px; border: 1px solid #942c3570; border-radius: 48% 52% 47% 53%; background: var(--swatch); transform: rotate(-8deg); }
 .swatches li:nth-child(even) { transform: rotate(10deg); }
-.lookbook { display: block; width: 100%; max-width: 420px; margin: 0 auto; padding: 16px; border: 1px solid var(--wine); border-radius: 18px; background: #fbf9f5; cursor: pointer; font: 400 10px var(--body); }
+.lookbook { position: relative; display: block; width: 100%; max-width: 420px; margin: 0 auto; padding: 0; border: 0; background: transparent; cursor: pointer; font: 400 10px var(--body); }
+.lookbook-frame { display: block; padding: 16px; border: 1px solid var(--wine); border-radius: 18px; background: #fbf9f5; }
 .lookbook img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
-.lookbook span { display: block; margin-top: 10px; }
-.dress-note, .rsvp p { margin: 22px auto 0; font-size: 12px; line-height: 1.8; }
+.lookbook .look-hint { position: absolute; z-index: 1; top: -12px; right: -6px; display: flex; align-items: center; justify-content: center; gap: 5px; max-width: calc(100% - 12px); min-height: 32px; margin: 0; padding: 5px 11px; border: 2px solid var(--wine); border-radius: 10px 7px 11px 6px / 8px 11px 7px 10px; background: #f1d3d0; color: var(--wine); font: 600 18px/1 var(--script); transform: rotate(7deg); box-shadow: 1px 2px 0 #942c3518; }
+.lookbook .look-hint::before { content: "♥"; flex: none; font: 400 11px/1 var(--body); transform: rotate(10deg); }
+.rsvp p { margin: 22px auto 0; font-size: 12px; line-height: 1.8; }
 .rsvp .rsvp-note { max-width: 30ch; margin-top: 12px; color: var(--wine-soft); }
 .faq { padding-top: 10px; }
 .faq h2 { margin-bottom: 28px; }

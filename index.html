@@ -84,10 +84,12 @@
         <li style="--swatch:#6f7a63" title="Sage"></li>
       </ul>
       <button class="lookbook" id="lookbook" type="button" aria-label="Show another outfit idea">
-        <img src="assets/caricatures/guests-04.webp" width="1448" height="1086" loading="lazy" alt="Four wedding guests wearing long-sleeved shirts, dress pants and dresses" />
-        <span id="look-count" role="status" aria-live="polite">1 of 7 · tap for another look</span>
+        <span class="lookbook-frame">
+          <img src="assets/caricatures/guests-04.webp" width="1448" height="1086" loading="lazy" alt="Four wedding guests wearing long-sleeved shirts, dress pants and dresses" />
+        </span>
+        <span class="look-hint">tap me!</span>
       </button>
-      <p class="dress-note">Please avoid all-white or all-black outfits.</p>
+      <span class="visually-hidden" id="look-status" role="status" aria-live="polite"></span>
     </section>
 
     <div class="divider" aria-hidden="true">~ ♥ ~</div>

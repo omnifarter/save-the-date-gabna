@@ -126,14 +126,9 @@
                 <label class="rsvp-choice"><input type="checkbox" name="events" value="dinner" /><span>Cocktail reception &amp; dinner<small>6:00 PM reception · 7:00 PM dinner</small></span></label>
               </div>
             </div>
-            <div data-rsvp-step="party" hidden>
-              <label class="rsvp-field"><span>Guests, including you</span><select id="rsvp-guests" name="guests"><option value="1">Just me</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select></label>
-              <label class="rsvp-field rsvp-spaced" id="rsvp-extra-guests" hidden><span>Other guest names</span><textarea id="rsvp-guest-names" name="otherGuests" maxlength="700" disabled></textarea></label>
-              <p class="rsvp-help">Only include guests named on your invitation.</p>
-            </div>
           </fieldset>
           <div data-rsvp-step="contact" hidden>
-            <label class="rsvp-field"><span class="visually-hidden">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required /></label>
+            <label class="rsvp-field"><span class="visually-hidden">Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" maxlength="30" required /></label>
             <details class="rsvp-dietary" id="rsvp-dietary">
               <summary>Add dietary requirements (optional)</summary>
               <label class="rsvp-field"><span class="visually-hidden">Dietary requirements</span><textarea name="dietary" maxlength="700" placeholder="Anything we should know?"></textarea></label>

@@ -5,9 +5,6 @@
   const status = document.getElementById("rsvp-status");
   const success = document.getElementById("rsvp-success");
   const attending = document.getElementById("rsvp-attending");
-  const guests = document.getElementById("rsvp-guests");
-  const guestNames = document.getElementById("rsvp-guest-names");
-  const extraGuests = document.getElementById("rsvp-extra-guests");
   const events = [...form.querySelectorAll('[name="events"]')];
   const dialog = document.getElementById("rsvp-dialog");
   const launch = document.getElementById("rsvp-open");
@@ -17,7 +14,7 @@
   const progress = document.querySelector(".rsvp-progress > span");
   const panels = [...form.querySelectorAll("[data-rsvp-step]")];
   const dietary = document.getElementById("rsvp-dietary");
-  const titles = { name: "What’s your name?", attendance: "Can you make it?", events: "What will you join us for?", party: "Who’s joining you?", contact: "Where can we reach you?", review: "Everything look right?" };
+  const titles = { name: "What’s your name?", attendance: "Can you make it?", events: "What will you join us for?", contact: "What’s your phone number?", review: "Everything look right?" };
   const eventNames = { solemnization: "Solemnization", tea_lunch: "Tea ceremony & lunch", dinner: "Cocktail reception & dinner" };
   let step = "name";
   const endpoint = window.RSVP_CONFIG?.endpoint || "";
@@ -30,16 +27,13 @@
     const accepted = form.querySelector('[name="attendance"]:checked')?.value === "yes";
     attending.hidden = !accepted;
     attending.disabled = !accepted;
-    extraGuests.hidden = !accepted || Number(guests.value) < 2;
-    guestNames.disabled = extraGuests.hidden;
-    guestNames.required = !extraGuests.hidden;
     dietary.hidden = !accepted;
     dietary.querySelector("textarea").disabled = !accepted;
     events[0].setCustomValidity(accepted && !events.some((event) => event.checked) ? "Please choose at least one celebration." : "");
   }
 
   function steps() {
-    return form.querySelector('[name="attendance"]:checked')?.value === "yes" ? ["name", "attendance", "events", "party", "contact", "review"] : ["name", "attendance", "contact", "review"];
+    return form.querySelector('[name="attendance"]:checked')?.value === "yes" ? ["name", "attendance", "events", "contact", "review"] : ["name", "attendance", "contact", "review"];
   }
 
   function review() {
@@ -48,9 +42,8 @@
     const rows = [["Name", data.get("fullName")], ["Attending", yes ? "Yes, I’ll be there" : "Sorry, I can’t make it"]];
     if (yes) {
       rows.push(["Celebrations", data.getAll("events").map((event) => eventNames[event]).join("\n")]);
-      rows.push(["Guests", data.get("guests") + (data.get("otherGuests") ? " · " + data.get("otherGuests") : "")]);
     }
-    rows.push(["Email", data.get("email")]);
+    rows.push(["Phone number", data.get("phone")]);
     if (data.get("dietary")) rows.push(["Dietary requirements", data.get("dietary")]);
     const summary = document.getElementById("rsvp-review");
     summary.replaceChildren();

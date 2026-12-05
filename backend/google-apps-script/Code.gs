@@ -4,7 +4,7 @@ const RSVP_SETTINGS = Object.freeze({
   sheetName: "RSVP Responses",
   allowedOrigins: ["https://wedding.gabna.space", "http://localhost:8765", "http://127.0.0.1:8765"],
 });
-const RSVP_HEADERS = ["Submitted at", "Request ID", "Full name", "Email", "Attending", "Guests", "Solemnization", "Tea ceremony & lunch", "Cocktail reception & dinner", "Other guest names", "Dietary requirements", "Message"];
+const RSVP_HEADERS = ["Submitted at", "Request ID", "Full name", "Phone number", "Attending", "Guests", "Solemnization", "Tea ceremony & lunch", "Cocktail reception & dinner", "Dietary requirements", "Message"];
 
 // Run once as the spreadsheet owner before deploying the web app.
 function setupRsvpSheet() {
@@ -21,7 +21,7 @@ function setupRsvpSheet() {
   sheet.setColumnWidth(3, 180);
   sheet.setColumnWidth(4, 230);
   sheet.setColumnWidths(5, 5, 150);
-  sheet.setColumnWidths(10, 3, 260);
+  sheet.setColumnWidths(10, 2, 260);
   return book.getUrl();
 }
 
@@ -42,18 +42,15 @@ function validateRsvp_(parameters, multiple) {
   const requestId = text_(parameters.requestId, "your submission", 80, true);
   if (!/^[a-zA-Z0-9-]{20,80}$/.test(requestId)) throw new Error("Please refresh the invitation and try again.");
   const name = text_(parameters.fullName, "your name", 100, true);
-  const email = text_(parameters.email, "your email address", 254, true).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Please check your email address.");
+  const phone = text_(parameters.phone, "your phone number", 30, true);
   if (!["yes", "no"].includes(parameters.attendance)) throw new Error("Please choose whether you can attend.");
   const yes = parameters.attendance === "yes";
   const events = yes ? [...new Set(multiple.events || [])] : [];
   if (yes && (!events.length || events.some((event) => !["solemnization", "tea_lunch", "dinner"].includes(event)))) throw new Error("Please choose the celebrations you’ll attend.");
-  const count = yes ? Number(parameters.guests) : 0;
-  if (yes && (!Number.isInteger(count) || count < 1 || count > 10)) throw new Error("Please check the number of guests.");
-  const otherNames = yes && count > 1 ? text_(parameters.otherGuests, "the other guest names", 700, true) : "";
+  const count = yes ? 1 : 0;
   const dietary = yes ? text_(parameters.dietary, "the dietary requirements", 700, false) : "";
   const message = text_(parameters.message, "your message", 1000, false);
-  return { requestId, name, email, yes, events, count, otherNames, dietary, message };
+  return { requestId, name, phone, yes, events, count, dietary, message };
 }
 
 // Preserve guest input as text, including strings that resemble formulas.
@@ -71,12 +68,12 @@ function saveRsvp_(entry) {
     const lastRow = sheet.getLastRow();
     if (lastRow > 1 && sheet.getRange(2, 2, lastRow - 1, 1).createTextFinder(entry.requestId).matchEntireCell(true).findNext()) return;
     const cache = CacheService.getScriptCache();
-    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, entry.email);
+    const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, entry.phone);
     const key = "rsvp:" + Utilities.base64EncodeWebSafe(digest);
     if (cache.get(key)) throw new Error("Please wait a moment before sending another response.");
-    const row = [new Date(), entry.requestId, cellText_(entry.name), cellText_(entry.email), entry.yes ? "Yes" : "No", entry.count,
+    const row = [new Date(), entry.requestId, cellText_(entry.name), cellText_(entry.phone), entry.yes ? "Yes" : "No", entry.count,
       entry.events.includes("solemnization") ? "Yes" : "No", entry.events.includes("tea_lunch") ? "Yes" : "No", entry.events.includes("dinner") ? "Yes" : "No",
-      cellText_(entry.otherNames), cellText_(entry.dietary), cellText_(entry.message)];
+      cellText_(entry.dietary), cellText_(entry.message)];
     sheet.appendRow(row);
     SpreadsheetApp.flush();
     cache.put(key, "1", 30);
